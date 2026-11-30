@@ -33,7 +33,7 @@
     };
     akizip = {
       url = "github:adam-tj/akizip-flake";
-      inputs.nixpkgs.follows = "nixpkgsp-unstable";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     #sam-repo.url = "github:adam-tj/nixpkgs/steam-art-manager";
   };
