@@ -1,7 +1,7 @@
 {
   inputs = {
     slippi.url = "github:lytedev/slippi-nix";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     #nixpkgs-unstable.url = "github:nixos/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977"; # last version woth gnome 50
     nixpkgs-kernel.url = "github:nixos/nixpkgs/5c2bc52fb9f8c264ed6c93bd20afa2ff5e763dce";
@@ -10,7 +10,7 @@
     #openmw-nix.url = "git+https://codeberg.org/PopeRigby/openmw-nix.git";
     sops-nix = {
       url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     helium-browser = {
       url = "github:adam-tj/helium-browser-nix-flake";
@@ -33,7 +33,7 @@
     };
     akizip = {
       url = "github:adam-tj/akizip-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgsp-unstable";
     };
     #sam-repo.url = "github:adam-tj/nixpkgs/steam-art-manager";
   };
