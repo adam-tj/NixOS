@@ -50,6 +50,7 @@
 
   specialisation.nvidia.configuration = {
     system.nixos.tags = [ "nvidia" ];
+    boot.kernelParams = [ "clearcpuid=umip" ];
     services.xserver.videoDrivers = lib.mkForce [ "nvidia" ];
     hardware.graphics.extraPackages = lib.mkForce (
       with pkgs;

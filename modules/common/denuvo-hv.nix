@@ -4,31 +4,41 @@ let
   # The absolute path outside of your Git repository
   moduleSource = /home/adam/Linux/denuvo/cpuid_fault_emulation;
 
-  # 1. The optimized kernel module derivation
-  cpuidModule = config.boot.kernelPackages.kernel.stdenv.mkDerivation {
-    pname = "cpuid_fault_emulation";
-    version = "0.1";
-    src = moduleSource;
+  # 1. The kernel module derivation, installed through Kbuild so it gets signed
+  #    and a .ko.cer file is generated (required by aggregateModules).
+  cpuidModule = config.boot.kernelPackages.callPackage
+    ({ kernel, kernelModuleMakeFlags }:
+      kernel.stdenv.mkDerivation {
+        pname = "cpuid_fault_emulation";
+        version = "0.1";
+        src = moduleSource;
 
-    # Kernel modules must not be compiled with position-independent code
-    hardeningDisable = [ "pic" ];
+        # Kernel modules must not be compiled with position-independent code
+        hardeningDisable = [ "pic" ];
 
-    nativeBuildInputs = config.boot.kernelPackages.kernel.moduleBuildDependencies;
+        nativeBuildInputs = kernel.moduleBuildDependencies;
 
-    buildPhase = ''
-      runHook preBuild
-      # This mimics 'dkms build' by pointing directly to the Nix store kernel headers
-      make -C ${config.boot.kernelPackages.kernel.dev}/lib/modules/${config.boot.kernelPackages.kernel.modDirVersion}/build M=$(pwd) modules
-      runHook postBuild
-    '';
+        makeFlags = kernelModuleMakeFlags ++ [
+          "KERNELRELEASE=${kernel.modDirVersion}"
+          "INSTALL_MOD_PATH=${placeholder "out"}"
+          "DEPMOD=true"
+        ];
 
-    installPhase = ''
-      runHook preInstall
-      # This mimics 'dkms install' by placing the driver in the system's extra modules path
-      install -D cpuid_fault_emulation.ko $out/lib/modules/${config.boot.kernelPackages.kernel.modDirVersion}/extra/cpuid_fault_emulation.ko
-      runHook postInstall
-    '';
-  };
+        # Same as the old buildPhase: make -C <kernel build dir> M=$PWD modules
+        buildFlags = [
+          "-C" "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+          "M=$(PWD)"
+          "modules"
+        ];
+
+        # Replaces the hand-written installPhase (no more `install -D ...ko`)
+        installTargets = [ "modules_install" ];
+        installFlags = [
+          "-C" "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+          "M=$(PWD)"
+        ];
+      })
+    { };
 
   # 2. The toggle script wrapper
   toggleHypervisor = pkgs.writeShellScriptBin "toggle-game-hv" ''
@@ -47,7 +57,7 @@ let
   '';
 in
 {
-  # 3. Only build the module if the folder actually exists
+  # 3. Build the module against the running kernel package set
   boot.extraModulePackages = [ cpuidModule ];
 
   # Add the toggle script to system packages

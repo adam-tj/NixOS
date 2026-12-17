@@ -1,47 +1,15 @@
 {
+  config,
   pkgs,
   lib,
   ...
 }:
 
-# let
-#   # "linux_7_2" -> "7.2"
-#   toVersion = name: lib.replaceStrings [ "_" ] [ "." ] (lib.removePrefix "linux_" name);
-
-#   # Vanilla kernel branches in nixpkgs, newest first
-#   kernelBranches = lib.pipe (builtins.attrNames pkgs.linuxKernel.packages) [
-#     (builtins.filter (name: builtins.match "linux_[0-9]+_[0-9]+" name != null))
-#     (builtins.filter (name: (builtins.tryEval pkgs.linuxKernel.packages.${name}).success))
-#     (builtins.sort (a: b: builtins.compareVersions (toVersion a) (toVersion b) > 0))
-#   ];
-
-#   newest = builtins.elemAt kernelBranches 0;
-#   second = builtins.elemAt kernelBranches 1;
-
-#   # "linux_7_2" -> [ 7 2 ]
-#   parts = name: map lib.toInt (lib.splitVersion (toVersion name));
-
-#   # Is `b` the branch right before `a`? (7.3 -> 7.2; 8.0 -> any 7.x)
-#   isDirectPredecessor = a: b:
-#     let
-#       pa = parts a;
-#       pb = parts b;
-#       major = builtins.elemAt pa 0;
-#       minor = builtins.elemAt pa 1;
-#     in
-#     if minor == 0
-#     then builtins.elemAt pb 0 == major - 1
-#     else pb == [ major (minor - 1) ];
-
-#   chosenKernel = pkgs.linuxKernel.packages.${
-#     if isDirectPredecessor newest second then second else newest
-#   };
-# in
 {
   boot = {
-    kernelPackages = pkgs.linuxPackages_latest;
+    #kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore; # CachyOS Kernel with BORE
+    kernelPackages = pkgs.linuxPackages_latest; # Standard Kernel
     #kernelPackages = pkgs.linuxPackages; # LTS Kernel
-    #kernelPackages = chosenKernel;
     plymouth = {
       enable = true;
       theme = "bgrt";
@@ -62,19 +30,16 @@
       #AMD anti lockup
       "amdgpu.aspm=0"
       "amdgpu.runpm=0"
-      "amdgpu.ppfeaturemask=0xffffffff"
-      "amdgpu.gfxoff=0"
+      "amdgpu.ppfeaturemask=0xfff73fff"
       # "amdgpu.gpu_recovery=1"
-
-      #Denuvo Crack
-      "clearcpuid=umip"
 
       "nvidia.NVreg_EnableGpuFirmware=0"
       "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
       "nvidia_drm.fbdev=0"
       "nvidia_drm.modeset=1"
       #"initcall_blacklist=simpledrm_init,simpledrm_platform_driver_init"
-    ];
+    ]
+    ++ lib.optional (config.specialisation != { }) "clearcpuid=umip"; #Denuvo
     # Hide the OS choice for bootloaders.
     # It's still possible to open the bootloader list by pressing any key
     # It will just not appear on screen unless a key is pressed
@@ -86,11 +51,95 @@
     };
   };
 
-  # specialisation = {
-  #   lts-kernel.configuration = {
-  #     system.nixos.tags = [ "lts" ];
-  #     boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
-  #   };
-  # };
+  systemd.package = pkgs.cachyosKernels.systemd-with-signed-bootloader;
 
+  specialisation.easy-anti-cheat.configuration =
+    let
+      serviceName = "easyanticheat_eos";
+      serviceBinary = "/usr/local/bin/${serviceName}";
+      serviceLibraries = [
+        config.systemd.package
+        pkgs.stdenv.cc.cc.lib
+      ];
+    in
+    {
+      system.nixos.tags = [ "eac" ];
+
+      boot = {
+        kernelPackages = lib.mkOverride 49 pkgs.cachyosKernels.linuxPackages-cachyos-eac;
+
+        kernelParams = lib.mkAfter [
+          "lockdown=integrity"
+          "iommu.passthrough=0"
+          "amd_iommu=force_isolation"
+          "intel_iommu=on"
+          "module.sig_enforce=1"
+          "sysctl.kernel.kexec_load_disabled=1"
+          "cpufreq.default_governor=performance"
+        ];
+
+        kexec.enable = false;
+
+        # Prebuilt kernel: no patches or extra modules
+        kernelPatches = lib.mkForce [ ];
+        extraModulePackages = lib.mkForce [ ];
+      };
+
+      security.lsm = lib.mkForce [
+        "landlock"
+        "lockdown"
+        "yama"
+        "integrity"
+        "bpf"
+      ];
+
+      hardware = {
+        xone.enable = lib.mkForce false;
+        xpadneo.enable = lib.mkForce false;
+      };
+
+      # Pulls in cpupower, which breaks with this package
+      powerManagement.cpuFreqGovernor = lib.mkForce null;
+
+      # --- EAC service ---
+
+      # Needed by the EAC installer
+      security.polkit.enablePkexecWrapper = true;
+
+      programs.nix-ld = {
+        enable = true;
+        libraries = serviceLibraries;
+      };
+
+      # Directories the installer writes into
+      systemd.tmpfiles.rules = [
+        "d /usr/local/bin 0755 root root -"
+        "d /usr/lib/systemd/system/sockets.target.d 0755 root root -"
+      ];
+
+      systemd.sockets.${serviceName} = {
+        wantedBy = [ "sockets.target" ];
+        socketConfig.ListenSequentialPacket = "@${serviceName}";
+      };
+
+      systemd.services.${serviceName} = {
+        description = "Easy Anti-Cheat (Epic Online Services)";
+        requires = [ "${serviceName}.socket" ];
+        startLimitIntervalSec = 10;
+        startLimitBurst = 20;
+        # Does nothing until the installer has placed the binary
+        unitConfig.ConditionPathExists = serviceBinary;
+        environment = {
+          EAC_MODE_SERVICE = "1";
+          NIX_LD = pkgs.stdenv.cc.bintools.dynamicLinker;
+          NIX_LD_LIBRARY_PATH = lib.makeLibraryPath serviceLibraries;
+        };
+        serviceConfig = {
+          ExecStart = serviceBinary;
+          Type = "notify";
+          NonBlocking = true;
+          TimeoutStartSec = 10;
+        };
+      };
+    };
 }

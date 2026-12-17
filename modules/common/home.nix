@@ -9,9 +9,9 @@
   home.username = "adam";
   home.homeDirectory = "/home/adam";
 
-  # Slippi
   imports = [
     inputs.slippi.homeManagerModules.default
+    inputs.nix-craftapps.homeManagerModules.default
   ];
 
   nixpkgs.config = {
@@ -64,10 +64,10 @@
       faugus-launcher
       gamemode
       geany-with-vte
-      gimp
+      #gimp
       heroic
-      itch
-      joplin-desktop
+      #itch
+      #joplin-desktop
       libreoffice
       #libnotify
       mangohud
@@ -76,16 +76,18 @@
       mesa-demos
       mesen
       nix-direnv
-      nodejs
-      neovim-qt-unwrapped
+      #nodejs
+      #neovim-qt-unwrapped
       nextcloud-client
       obs-studio
-      #opencode
+      opencode
       piper
       protontricks
       qalculate-gtk
       qbittorrent
       quasselClient
+      recomplauncher
+      remmina
       (retroarch.withCores (
         cores: with libretro; [
           beetle-psx-hw
@@ -102,9 +104,8 @@
           sameboy
         ]
       ))
-      remmina
       spotify
-      starship-sf64
+      #starship-sf64
       steam-art-manager
       (svp.override {
         buildFHSEnv =
@@ -190,8 +191,17 @@
     enable = true;
     package = pkgs-unstable.vscodium-fhs;
     profiles.default.extensions = with pkgs-unstable.vscode-extensions; [
-      github.copilot-chat
+      #github.copilot-chat
     ];
+  };
+
+  programs.craftapps = {
+    enable = true;
+    apps = {
+      photocraft.enable = true;
+      gridcraft.enable = true;
+      wordcraft.enable = true;
+    };
   };
 
   dconf = {
@@ -299,12 +309,12 @@
 
   home.file = {
     # Enable Widevine
-    ".config/net.imput.helium/WidevineCdm/latest-component-updated-widevine-cdm".text =
-      builtins.toJSON
-        {
-          #Path = "${pkgs.google-chrome}/share/google/chrome/WidevineCdm";
-          Path = "${pkgs.widevine-cdm}/share/google/chrome/WidevineCdm";
-        };
+    # ".config/net.imput.helium/WidevineCdm/latest-component-updated-widevine-cdm".text =
+    #   builtins.toJSON
+    #     {
+    #       #Path = "${pkgs.google-chrome}/share/google/chrome/WidevineCdm";
+    #       Path = "${pkgs.widevine-cdm}/share/google/chrome/WidevineCdm";
+    #     };
     # ".waterfox/native-messaging-hosts" = {
     #   source = "${pkgs.firefoxpwa}/lib/mozilla/native-messaging-hosts";
     #   recursive = true;

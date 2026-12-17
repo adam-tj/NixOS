@@ -4,7 +4,10 @@
 
   imports = [
     ../common/packages.nix
+    inputs.nix-craftapps.nixosModules.default
   ];
+
+  programs.craftapps.enable = true; 
 
   environment.systemPackages =
     with pkgs;

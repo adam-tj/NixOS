@@ -7,6 +7,7 @@
 
   home.packages =
     (with pkgs-unstable; [
+      epic-games-launcher
       r2modman
       vapoursynth
       vapoursynth-mvtools
@@ -16,8 +17,10 @@
       jellyfin-mpv-shim
       jellyfin-desktop
       mpv
-      celluloid
+      #celluloid
     ]);
+
+    
 
   dconf.settings = {
     # "org/gnome/shell" = {

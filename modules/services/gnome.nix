@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   # Overlay to patch mutter globally so GNOME Shell uses the modified build
@@ -48,24 +48,42 @@
     #kdePackages.ark
 
     # GNOME Extensions
-    gnomeExtensions.appindicator
-    gnomeExtensions.app-grid-tuner
+    # General
     gnomeExtensions.clipboard-history
-    gnomeExtensions.dash-to-panel
     gnomeExtensions.ddterm
+    gnomeExtensions.desktop-clock
     gnomeExtensions.gsconnect
-    gnomeExtensions.gtile
     gnomeExtensions.just-perfection
     gnomeExtensions.keep-pinned-apps-in-appgrid
-    gnomeExtensions.no-overview
-    gnomeExtensions.power-off-options
-    gnomeExtensions.quick-sound-switcher
+    gnomeExtensions.quick-exit
     gnomeExtensions.rounded-window-corners-reborn
-    gnomeExtensions.run-or-raise
+    gnomeExtensions.wi-fi-hotspot-quick-settings
+
+    # Quick Settings Menu
+    gnomeExtensions.bluetooth-quick-connect
+    gnomeExtensions.display-configuration-switcher
+    gnomeExtensions.hide-power-mode
+    gnomeExtensions.power-off-options
+    gnomeExtensions.quick-settings-audio-devices-hider
+    gnomeExtensions.quick-settings-audio-panel
+    gnomeExtensions.quick-settings-tray
+    gnomeExtensions.sanket
+    
+
+    # Top bar
+    gnomeExtensions.arcmenu
+    gnomeExtensions.app-icons-taskbar
+    gnomeExtensions.appindicator
+    gnomeExtensions.dash-to-panel
+    gnomeExtensions.mantel
+    gnomeExtensions.panel-scroll
     gnomeExtensions.simpleweather
-    gnomeExtensions.space-bar
-    gnomeExtensions.start-overlay-in-application-view
+    gnomeExtensions.status-area-horizontal-spacing
     gnomeExtensions.status-tray
-    gnomeExtensions.top-bar-organizer
+    gnomeExtensions.top-bar-organizer-plus
+    gnomeExtensions.zen-top-bar
+
+    inputs.nixos-update-checker.packages.${pkgs.stdenv.hostPlatform.system}.default
+
   ];
 }

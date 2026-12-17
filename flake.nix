@@ -22,7 +22,7 @@
     wg-easy.url = "github:adam-tj/wg-easy-nix";
     waterfox.url = "github:Hythera/nix-waterfox";
     transmission.url = "github:nixos/nixpkgs/4a3fc4cf736b7d2d288d7a8bf775ac8d4c0920b4";
-    #nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel";
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -33,6 +33,14 @@
     };
     akizip = {
       url = "github:adam-tj/akizip-flake";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+    nixos-update-checker = {
+      url = "github:adam-tj/nixos-update-checker/latest";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+    nix-craftapps = {
+      url = "github:olafkfreund/nix-craftapps";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     #sam-repo.url = "github:adam-tj/nixpkgs/steam-art-manager";
@@ -54,6 +62,8 @@
       wg-easy,
       transmission,
       akizip,
+      nixos-update-checker,
+      nix-craftapps,
       ...
     }@inputs:
     let
@@ -138,6 +148,15 @@
               openclVendors
             ];
           });
+
+          pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+            (pyFinal: pyPrev: {
+              python-mpv-jsonipc = pyPrev.python-mpv-jsonipc.overridePythonAttrs {
+                doCheck = false;
+              };
+            })
+          ];
+
         };
 
       pkgsWithMpvVs = import nixpkgs-unstable {
@@ -263,7 +282,7 @@
             ./hosts/desktop.nix
             sops-nix.nixosModules.sops
             {
-              #nixpkgs.overlays = [ openldapOverlay ];
+              nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
               nixpkgs.config.permittedInsecurePackages = insecurePackagesList;
             }
             {

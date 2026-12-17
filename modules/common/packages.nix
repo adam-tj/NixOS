@@ -19,7 +19,7 @@
       mlocate
       nixd nixfmt nix-ld neovim-unwrapped nh nom nvd nix-tree
       ocl-icd opencl-headers # openrgb-with-all-plugins
-      pciutils
+      pulseaudio pciutils
       rar
       swtpm
       usbutils
