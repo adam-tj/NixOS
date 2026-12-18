@@ -40,6 +40,7 @@
     ../modules/common/nix-ld.nix
     ../modules/common/denuvo-hv.nix
     ../modules/services/fwupd.nix
+    ../modules/desktop/amd-gpu-crash.nix
 
     # Services
     ../modules/services/bluetooth.nix
