@@ -28,6 +28,7 @@
     gnome-user-docs
     gnome-maps
     gnome-software
+    gnome-system-monitor
     showtime
     simple-scan
   ];
@@ -41,10 +42,12 @@
     gnome-tweaks
     hydrapaper
     karere
+    mission-center
     nocturne
     pinta
     ptyxis
     quadrapassel
+    resources
     #kdePackages.ark
 
     # GNOME Extensions
@@ -53,6 +56,7 @@
     gnomeExtensions.ddterm
     gnomeExtensions.desktop-clock
     gnomeExtensions.gsconnect
+    gnomeExtensions.hide-cursor
     gnomeExtensions.just-perfection
     gnomeExtensions.keep-pinned-apps-in-appgrid
     gnomeExtensions.quick-exit
@@ -68,12 +72,12 @@
     gnomeExtensions.quick-settings-audio-panel
     gnomeExtensions.quick-settings-tray
     gnomeExtensions.sanket
-    
 
     # Top bar
     gnomeExtensions.arcmenu
     gnomeExtensions.app-icons-taskbar
     gnomeExtensions.appindicator
+    gnomeExtensions.custom-hot-corners-extended
     gnomeExtensions.dash-to-panel
     gnomeExtensions.mantel
     gnomeExtensions.panel-scroll
