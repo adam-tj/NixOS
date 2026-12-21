@@ -14,30 +14,13 @@
     inputs.nix-craftapps.homeManagerModules.default
   ];
 
-  nixpkgs.config = {
-    permittedInsecurePackages = [
-      #"freeimage-3.18.0-unstable-2024-04-18"
-      #"mbedtls-2.28.10"
-      #"mbedtls_2-2.28.10"
-      #"qtwebengine-5.15.19"
-      #"googleearth-pro-7.3.7.1155"
-    ];
-  };
-
   slippi-launcher = {
     enable = true;
-    # isoPath = "/home/adam/Games/ROMS/animelee.iso";
-    # rootSlpPath = "/home/adam/Games/Slippi";
-    # launchMeleeOnPlay = false;
-    # useMonthlySubfolders = true;
-    # enableJukebox = true;
-    # useNetplayBeta = false;
   };
 
   # Lutris + ProtonGE
   programs.lutris = {
     enable = true;
-    #package = customLutris;
     extraPackages = with pkgs-unstable; [
       gamemode
     ];
@@ -64,23 +47,15 @@
       faugus-launcher
       gamemode
       geany-with-vte
-      #gimp
       heroic
-      #itch
-      #joplin-desktop
       libreoffice
-      #libnotify
       mangohud
       mediainfo
       mediainfo-gui
       mesa-demos
-      mesen
       nix-direnv
-      #nodejs
-      #neovim-qt-unwrapped
       nextcloud-client
       obs-studio
-      opencode
       piper
       protontricks
       qalculate-gtk
@@ -104,8 +79,6 @@
           sameboy
         ]
       ))
-      spotify
-      #starship-sf64
       steam-art-manager
       (svp.override {
         buildFHSEnv =
@@ -138,6 +111,7 @@
       widevine-cdm
       winboat
       zapzap
+      zed-editor
       zoom-us
     ]
     ++ [
@@ -214,7 +188,8 @@
           "vesktop.desktop" # Super+D
           "chrome-gdfaincndogidkdcdkhapmbffkckdkhn-Default.desktop" # Super+Z
           "chrome-fmpnliohjhemenmnlpbfagaolkdacoja-Default.desktop" # Super+X
-          "codium.desktop" # Super+C
+          #"codium.desktop" # Super+C
+          "dev.zed.Zed.desktop" # Super+C
           "io.github.tobagin.karere.desktop" # Super+W
           "org.gnome.Nautilus.desktop" # Super+E
           "intellij-idea.desktop" # Super+R
