@@ -17,7 +17,7 @@
       killall
       lsof
       mlocate
-      nixd nixfmt nix-ld neovim-unwrapped nh nom nvd nix-tree
+      nil nixd nixfmt nix-ld neovim-unwrapped nh nom nvd nix-tree
       ocl-icd opencl-headers # openrgb-with-all-plugins
       pulseaudio pciutils
       rar
