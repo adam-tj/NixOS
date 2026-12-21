@@ -164,9 +164,9 @@
   programs.vscodium = {
     enable = true;
     package = pkgs-unstable.vscodium-fhs;
-    profiles.default.extensions = with pkgs-unstable.vscode-extensions; [
-      #github.copilot-chat
-    ];
+    # profiles.default.extensions = with pkgs-unstable.vscode-extensions; [
+    #   #github.copilot-chat
+    # ];
   };
 
   programs.craftapps = {
@@ -275,9 +275,54 @@
       };
 
       "com/github/amezin/ddterm" = {
+        # Command
         command = "custom-command";
         custom-command = "fish";
+
+        # Keybindings and behavior
         ddterm-toggle-hotkey = [ "<Super>BackSpace" ];
+        hide-when-focus-lost = false;
+        hide-window-on-esc = true;
+        save-restore-session = false;
+        scrollback-unlimited = true;
+
+        # Window
+        window-maximize = false;
+        window-position = "bottom";
+        window-size = 0.37083333333333335;
+        workarea-size = 1.0;
+
+        # Font
+        use-system-font = false;
+        custom-font = "Adwaita Mono 12";
+
+        # Appearance
+        theme-variant = "dark";
+        use-theme-colors = false;
+        transparent-background = true;
+        background-opacity = 0.8;
+        background-color = "rgb(28,28,31)";
+        foreground-color = "rgb(255,255,255)";
+        bold-color-same-as-fg = true;
+        bold-is-bright = true;
+        palette = [
+          "rgb(36,31,49)"
+          "rgb(36,31,49)"
+          "rgb(46,194,126)"
+          "rgb(245,194,17)"
+          "rgb(30,120,228)"
+          "rgb(152,65,187)"
+          "rgb(10,185,220)"
+          "rgb(192,191,188)"
+          "rgb(94,92,100)"
+          "rgb(237,51,59)"
+          "rgb(87,227,137)"
+          "rgb(248,228,92)"
+          "rgb(81,161,255)"
+          "rgb(192,97,203)"
+          "rgb(79,210,253)"
+          "rgb(246,245,244)"
+        ];
       };
     };
   };
