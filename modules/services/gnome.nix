@@ -61,6 +61,7 @@
     gnomeExtensions.keep-pinned-apps-in-appgrid
     gnomeExtensions.quick-exit
     gnomeExtensions.rounded-window-corners-reborn
+    gnomeExtensions.wiggly
     gnomeExtensions.wi-fi-hotspot-quick-settings
 
     # Quick Settings Menu
