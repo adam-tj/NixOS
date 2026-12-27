@@ -38,7 +38,7 @@
       _7kaa
       rbw
       claude-code
-      deluge
+      #deluge
       devilutionx
       direnv
       discord
@@ -49,6 +49,7 @@
       geany-with-vte
       heroic
       libreoffice
+      librewolf
       mangohud
       mediainfo
       mediainfo-gui
@@ -100,32 +101,21 @@
             }
           );
       })
-      swi-prolog
       tor-browser
-      tremotesf
       trgui-ng
       unsloth-desktop
       vesktop
       vlc
       vorbis-tools
-      widevine-cdm
       winboat
-      zapzap
       zed-editor
       zoom-us
     ]
     ++ [
       inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-      inputs.waterfox.packages.${pkgs.stdenv.hostPlatform.system}.waterfox-bin
       inputs.akizip.packages.${pkgs.stdenv.hostPlatform.system}.default
     ]
-    ++ (with jetbrains; [
-      #clion
-      idea
-      jdk
-      #pycharm
-      #rust-rover
-    ])
+
     # ++ (with pkgs; [
     #plex-mpv-shim jellyfin-mpv-shim
     # ])
@@ -143,14 +133,14 @@
     ])
     ++ (with nerd-fonts; [
       adwaita-mono
-      dejavu-sans-mono
-      hack
+      #dejavu-sans-mono
+      #hack
       jetbrains-mono
-      liberation
-      noto
-      roboto-mono
-      space-mono
-      terminess-ttf
+      #liberation
+      #noto
+      #roboto-mono
+      #space-mono
+      #terminess-ttf
     ]);
 
   programs.ghostty = {
@@ -172,8 +162,8 @@
   programs.craftapps = {
     enable = true;
     apps = {
-      photocraft.enable = true;
-      gridcraft.enable = true;
+      #photocraft.enable = true;
+      #gridcraft.enable = true;
       wordcraft.enable = true;
     };
   };
@@ -260,8 +250,8 @@
         switch-to-application-5 = [ "<Super>c" ];
         switch-to-application-6 = [ "<Super>w" ];
         switch-to-application-7 = [ "<Super>e" ];
-        switch-to-application-8 = [ "<Super>r" ];
-        switch-to-application-9 = [ "<Super>Return" ];
+        #switch-to-application-8 = [ "<Super>r" ];
+        switch-to-application-8 = [ "<Super>Return" ];
 
         open-new-window-application-1 = [ "<Super><Shift>q" ];
         open-new-window-application-2 = [ "<Super><Shift>d" ];
@@ -342,7 +332,7 @@
   };
 
   home.sessionVariables = {
-    EDITOR = "vim";
+    EDITOR = "micro";
   };
 
   nix.gc = {

@@ -9,7 +9,7 @@
     gc = {
       automatic = true;
       dates = "daily";
-      options = "--delete-older-than 21d";
+      options = "--delete-older-than 14d";
     };
 
     daemonCPUSchedPolicy = "idle";

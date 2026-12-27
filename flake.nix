@@ -1,11 +1,11 @@
 {
   inputs = {
-    slippi.url = "github:lytedev/slippi-nix";
+    slippi = {
+      url = "github:lytedev/slippi-nix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    #nixpkgs-unstable.url = "github:nixos/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977"; # last version woth gnome 50
-    nixpkgs-kernel.url = "github:nixos/nixpkgs/5c2bc52fb9f8c264ed6c93bd20afa2ff5e763dce";
-    nixpkgs-plasma6.url = "github:nixos/nixpkgs/b1b875982b17dabde9b4a37f3e229e74913e6db3";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     #openmw-nix.url = "git+https://codeberg.org/PopeRigby/openmw-nix.git";
     sops-nix = {
@@ -20,8 +20,6 @@
     #   url = "github:adam-tj/duckstation-appimage";
     # };
     wg-easy.url = "github:adam-tj/wg-easy-nix";
-    waterfox.url = "github:Hythera/nix-waterfox";
-    transmission.url = "github:nixos/nixpkgs/4a3fc4cf736b7d2d288d7a8bf775ac8d4c0920b4";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel";
     home-manager = {
       url = "github:nix-community/home-manager/master";
@@ -50,8 +48,6 @@
     {
       nixpkgs,
       nixpkgs-unstable,
-      nixpkgs-kernel,
-      nixpkgs-plasma6,
       nixos-hardware,
       home-manager,
       slippi,
@@ -60,7 +56,6 @@
       helium-browser,
       # duckstation-appimage,
       wg-easy,
-      transmission,
       akizip,
       nixos-update-checker,
       nix-craftapps,
@@ -179,12 +174,6 @@
         config.permittedInsecurePackages = insecurePackagesList;
       };
 
-      pkgsPlasma6 = import nixpkgs-plasma6 {
-        system = "x86_64-linux";
-        config.allowUnfree = true;
-        config.permittedInsecurePackages = insecurePackagesList;
-      };
-
       commonModules = [
         home-manager.nixosModules.home-manager
       ];
@@ -200,7 +189,6 @@
               pkgsUnstable
               pkgsWithBgrt
               pkgsWithMpvVs
-              pkgsPlasma6
               ;
           };
           modules = commonModules ++ [
@@ -272,10 +260,7 @@
             inherit
               inputs
               pkgsUnstable
-              nixpkgs-kernel
-              pkgsWithMpvVs
-              pkgsPlasma6
-              ;
+              pkgsWithMpvVs;
             #openmwPkgs = openmw-nix.packages.x86_64-linux;
           };
           modules = commonModules ++ [

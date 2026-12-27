@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 
 {
   hardware = {
@@ -23,10 +23,10 @@
 
   services.lact.enable = true;
 
-  services.ollama = {
+  services.llama-cpp = {
     enable = true;
-    package = pkgs.ollama-rocm;
-    loadModels = [ "gemma3:12b" ];
+    package = pkgs.llama-cpp-rocm;
+    #loadModels = [ "gemma3:12b" ];
   };
 
   environment.systemPackages = with pkgs; [
@@ -34,35 +34,34 @@
     rocmPackages.clr
     amdenc
     amdgpu_top
-    vulkan-tools
     clinfo
     virtualglLib
     gpu-viewer
   ];
 
   services.open-webui = {
-    enable = true;
+    enable = false;
     port = 8080;
     environment = {
       OLLAMA_BASE_URL = "http://127.0.0.1:11434";
     };
   };
 
-  specialisation.nvidia.configuration = {
-    system.nixos.tags = [ "nvidia" ];
-    boot.kernelParams = [ "clearcpuid=umip" ];
-    services.xserver.videoDrivers = lib.mkForce [ "nvidia" ];
-    hardware.graphics.extraPackages = lib.mkForce (
-      with pkgs;
-      [
-        nvidia-vaapi-driver
-        ocl-icd
-      ]
-    );
-    environment.variables.RUSTICL_ENABLE = lib.mkForce "";
-    services.lact.enable = lib.mkForce false;
-    services.ollama.package = lib.mkForce pkgs.ollama; # Standard / CUDA build instead of ollama-rocm
-    imports = [ ./nvidia-gpu.nix ];
-  };
+  # specialisation.nvidia.configuration = {
+  #   system.nixos.tags = [ "nvidia" ];
+  #   boot.kernelParams = [ "clearcpuid=umip" ];
+  #   services.xserver.videoDrivers = lib.mkForce [ "nvidia" ];
+  #   hardware.graphics.extraPackages = lib.mkForce (
+  #     with pkgs;
+  #     [
+  #       nvidia-vaapi-driver
+  #       ocl-icd
+  #     ]
+  #   );
+  #   environment.variables.RUSTICL_ENABLE = lib.mkForce "";
+  #   services.lact.enable = lib.mkForce false;
+  #   services.ollama.package = lib.mkForce pkgs.ollama; # Standard / CUDA build instead of ollama-rocm
+  #   imports = [ ./nvidia-gpu.nix ];
+  # };
 
 }

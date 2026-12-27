@@ -22,6 +22,7 @@
   environment.gnome.excludePackages = with pkgs; [
     epiphany
     gnome-calculator
+    gnome-connections
     gnome-console
     gnome-contacts
     gnome-tour
@@ -37,6 +38,7 @@
   environment.systemPackages = with pkgs; [
     # Core Utilities & Desktop Applications
     dconf-editor
+    gdm-settings
     gnome-firmware
     gnome-mines
     gnome-tweaks
@@ -45,7 +47,6 @@
     mission-center
     nocturne
     pinta
-    ptyxis
     quadrapassel
     resources
     #kdePackages.ark
